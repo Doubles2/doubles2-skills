@@ -29,6 +29,8 @@
 - 습관 달성률: 지금 수식은 하루 기록 data source를 fetch해서 「습관 달성률」의 `formulaCode://` URL을 다시 fetch하면 읽힌다.
   이 문서에 수식 원문을 적지 않는다(습관이 바뀌면 어긋난다). 짜는 틀만 적는다:
   `round((체크칸1 + 체크칸2 + (여러 칸으로 된 습관의 칸 합) / 칸 수 + if(empty(글 칸), 0, 1)) / 습관 수 * 100)`, 체크칸은 `toNumber(prop("…"))`.
+  둘 중 하나만 해도 되는 습관(예: 저녁 지키기 또는 운동)은 `max(toNumber(prop("A")), toNumber(prop("B")))`로 한 습관으로 센다.
+- 수식 값 확인(rows 모드): 필터 항목은 `{"type":"property","property":"<수식>","propertyType":"formula","resultFilter":{"type":"property","property":"<수식>","propertyType":"number","operator":"number_equals","value":{"type":"exact","value":N}}}`. resultFilter에도 `type`·`property`를 넣어야 통과한다.
 - 습관을 더하거나 빼면: 체크박스 칸 추가 → 위 수식에 넣고 `/ 4`를 습관 수로 → 옛 칸은 수식을 바꾼 **뒤에** DROP → 「최근 7일 습관」 보기의 SHOW 순서 갱신.
 
 ## 읽기용 보기 (view 모드는 조회 한도가 없다)
