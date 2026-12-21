@@ -49,7 +49,7 @@
 33. yield from으로 합성 → 다른 제너레이터 값을 그대로 다시 내보내는 `for x in gen: yield x`는 `yield from gen` 한 줄로(결과 같고, 짧고, 조금 빠름). 여러 파일·하위 폴더처럼 덩어리 여럿을 한 흐름으로 이을 때는 리스트로 합치지 말고 `yield from`으로 잇는다(응용). 이미 만든 제너레이터를 나란히 잇기만 하면 `itertools.chain`도 된다(BW36). 하위 제너레이터의 `return` 값이 필요하면 `result = yield from gen`(응용).
 34. send로 주입하지 말라 → 제너레이터에 바깥 값을 넣어야 하면 `x = yield out` + `send` 대신, 값 묶음을 이터레이터 인자로 받아 안에서 `next(it)`로 꺼낸다. send는 첫 호출에 None만 되고, `yield from`과 섞으면 자식이 바뀔 때마다 None이 끼고 입력이 한 칸씩 밀린다. 여러 하위 제너레이터에 같은 이터레이터를 넘기면 이어서 꺼낸다(BW31 상태 공유). 남의 코드의 `x = yield`는 "바깥에서 send로 넣는다"로 읽는다(응용).
 35. throw로 상태 변경 말라 → 반복 중 "처음부터 다시"·"건너뛰기" 같은 조작을 `gen.throw(예외)`로 넣지 말고, `__iter__`를 가진 작은 클래스에 상태(`self.current` 등)와 `reset()` 같은 이름 있는 메서드를 두고 평범한 for로 돈다. 예외는 진짜 오류에만 쓴다. 이렇게 고친 뒤에는 같은 입력으로 전후 출력을 비교한다. 상태를 확인하는 시점이 바뀔 수 있다(책 예제도 한 줄 다름, 응용).
-36. itertools → `chain`, `islice`, `takewhile`, `groupby`, `product`, `accumulate` 먼저 찾기.
+36. itertools → 반복 코드가 복잡해지면 먼저 찾는다(연결·거르기·조합). 여러 파일·제너레이터 잇기는 리스트 더하기 대신 `chain.from_iterable`, 제너레이터·파일의 앞 N개는 `list(...)[:n]` 대신 `islice`, 길이 다른 두 목록을 나란히 볼 때는 데이터가 조용히 빠지는 zip 대신 `zip_longest(fillvalue=…)`, 겹친 for로 모든 조합을 돌 때는 `product`(그리드 서치), 누적합·잔액·최고점은 `accumulate`(`max`를 넘기면 최고점). `takewhile`·`dropwhile`은 첫 False에서 멈추니 전체 거르기는 `filter`·`filterfalse`를 쓴다. `cycle`·횟수 없는 `repeat`는 끝이 없으니 zip·islice와 함께 쓴다. 응용: 3.10+ `pairwise`, 3.12+ `batched`(API n개씩 전송). DataFrame이면 `cumsum`·`cummax`, `read_csv(nrows=, comment=)` 쪽을 쓴다.
 
 ## 5장 클래스와 인터페이스
 
