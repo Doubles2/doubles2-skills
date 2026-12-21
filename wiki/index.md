@@ -16,3 +16,5 @@
 
 - [new-computer-setup](./도구/new-computer-setup.md) — 새 컴퓨터에서 두 저장소 clone과 플러그인 설치
 - [tistory-to-github-readme](./도구/tistory-to-github-readme.md) — 블로그 RSS로 README "최근 글"을 매일 자동 갱신
+- [claude-request-template](./도구/claude-request-template.md) — 큰 일 맡길 때 4칸 요청 틀(목표·금지선·완료 기준·재 볼 방법)
+- [impossible-list](./도구/impossible-list.md) — 클로드가 못 한 일 목록, 새 모델 나오면 다시 시키기

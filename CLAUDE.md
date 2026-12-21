@@ -15,9 +15,11 @@
 |---|---|
 | `skills/<이름>/SKILL.md` | 내 스킬. 한 폴더에 스킬 하나. 하위 분류 폴더를 만들지 않는다 |
 | `principles/` | 스킬이 공통으로 따르는 원칙. 목차는 `principles/principles.md` |
-| `scripts/` | `lint_skills.py`(스킬 틀 검사), `audit.py`(기억·스킬 가지치기 후보) |
+| `scripts/` | `lint_skills.py`(스킬 틀 검사), `audit.py`(기억·스킬 가지치기 후보), `install_agents.sh`(Codex·Antigravity용 링크 걸기, `--remove`로 해제) |
 | `hooks/` | 플러그인 훅. 세션 시작 때 원칙 목차를 넣고(`inject-principles.sh`), 스킬·원칙 파일을 고치면 `lint_skills.py`가 돈다 |
 | `wiki/` | 노하우 위키. 규칙은 `wiki/CLAUDE.md`, 목차는 `wiki/index.md` |
+| `evals/` | 스킬 평가 세트. `claude plugin eval`로 돌린다. 스킬을 고치면 전후로 돌려 비교한다 |
+| `agents/` | Codex·Antigravity 전역 지침(`global-AGENTS.md`). 규칙은 적지 않고 `~/.claude/CLAUDE.md`를 읽게 한다. 기준은 Claude Code다: `install_agents.sh`가 작업 저장소가 아니라 Claude Code에 설치된 플러그인 사본(`~/.claude/plugins/marketplaces/doubles2`)의 스킬·지침을 `~/.agents/skills/`·`~/.codex/AGENTS.md`·`~/.gemini/AGENTS.md`에 링크한다 |
 | `docs/` | 스킬 설명서가 쓰는 이미지 |
 | `.claude-plugin/` | 플러그인(`plugin.json`)·마켓플레이스(`marketplace.json`) 매니페스트 |
 | `.claude/settings.json` | 받아 쓰는 외부 스킬 마켓플레이스 목록 |

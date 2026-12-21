@@ -7,6 +7,7 @@
   1. Claude 메모리(~/.claude/projects/*/memory/): 오래된 파일, MEMORY.md 목차와 실제 파일의 불일치
   2. 스킬: SKILL.md 줄 수, 틀 검사(lint_skills.py) 결과
   3. principles/: 어느 스킬도 링크하지 않는 원칙
+  4. 지시서 점검: 옛 모델용 지시 습관(강조어·재확인·매 단계 검사·순서 강제·생각 전부 적기)이 남은 줄
 판단 기준(살릴 노트): 이게 없으면 Claude가 틀린다 / 대부분 세션에서 나온다 / 틀리면 손해가 크다.
 """
 import re
@@ -65,6 +66,33 @@ def audit_principles() -> list[str]:
     return [f"- 어느 스킬도 링크하지 않음: {n} → 합치거나 지울 후보" for n in unused] or ["- 모든 원칙이 쓰이고 있음"]
 
 
+# 옛 모델의 약점을 메우려고 넣던 지시. 최신 모델에선 비용만 늘리거나 일을 막는다(앤트로픽 랜스 마틴, 2026-12).
+# 사용자 규칙·안전 규칙(git-confirm의 "반드시 다시 확인받는다" 등)은 걸려도 남긴다. 판단은 사람이 한다.
+PROMPT_HABITS = {
+    "강조어": r"반드시|절대(?!\s*(?:수치|경로|값))|IMPORTANT|MUST|CRITICAL|NEVER",
+    "재확인": r"다시 확인하|한 번 더 확인|재확인|double-check",
+    "매 단계 검사": r"매 단계|단계마다 (?:검사|확인)|every step",
+    "순서 강제": r"항상 (?:이|같은) 순서|순서를 바꾸지 말",
+    "생각 전부 적기": r"생각을 (?:모두|전부|빠짐없이) (?:적|써)|step[- ]by[- ]step",
+}
+
+
+def audit_prompts() -> list[str]:
+    out = []
+    files = sorted((ROOT / "skills").glob("*/SKILL.md")) + [ROOT / "CLAUDE.md", Path.home() / ".claude" / "CLAUDE.md"]
+    for md in files:
+        if not md.is_file():
+            continue
+        name = md.parent.name if md.name == "SKILL.md" else str(md).replace(str(Path.home()), "~")
+        for no, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            kinds = [k for k, pat in PROMPT_HABITS.items() if re.search(pat, line)]
+            if kinds:
+                out.append(f"  - {name}:{no} [{'·'.join(kinds)}] {line.strip()[:70]}")
+    if not out:
+        return ["- 걸린 줄 없음"]
+    return [f"- {len(out)}줄. 사용자 규칙·안전 규칙이면 남기고, 옛 습관이면 지운 뒤 같은 일로 전후를 비교한다"] + out
+
+
 def main() -> int:
     limit = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 60
     print(f"# 가지치기 후보 ({time.strftime('%Y-%m-%d')}, 기준 {limit}일)\n")
@@ -74,6 +102,8 @@ def main() -> int:
     print("\n".join(audit_skills()))
     print("\n## 3. 원칙")
     print("\n".join(audit_principles()))
+    print("\n## 4. 지시서 점검")
+    print("\n".join(audit_prompts()))
     print("\n지우거나 합치는 결정은 사용자가 한다. 스킬 수정은 변경안을 보여 주고 확인받는다.")
     return 0
 

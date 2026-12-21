@@ -20,3 +20,6 @@ private/
 # 스킬이 만들어내는 작업 결과물
 output/
 *.bak
+
+# claude plugin eval 결과
+evals/results/
