@@ -1,31 +1,34 @@
 ---
 name: resume
-description: 소순원의 이력서·입사지원서·경력기술서를 채용공고(JD)에 맞춰 작성하고 다듬는다. 회사가 보내온 워드/Pages 양식을 서식 그대로 채우고, 경력을 개조식으로 재구성하며, 연봉·이직시기 기재와 제출 전 점검까지 한 번에 처리한다. 이력서를 쓰거나 고치거나, 지원서 양식을 채우거나, "이거 제대로 작성된 거니"처럼 검토를 부탁하거나, 채용공고를 던져주며 맞춰달라고 하거나, 경력기술서·자기소개서·희망연봉을 손볼 때 사용. 워드/Pages 지원서 파일이 등장하면 형식만 바꾸는 요청이라도 일단 이 스킬을 확인할 것.
+description: 사용자의 이력서·입사지원서·경력기술서를 채용공고(JD)에 맞춰 작성하고 다듬는다. 회사가 보내온 워드/Pages 양식을 서식 그대로 채우고, 경력을 개조식으로 재구성하며, 연봉·이직시기 기재와 제출 전 점검까지 한 번에 처리한다. 이력서를 쓰거나 고치거나, 지원서 양식을 채우거나, "이거 제대로 작성된 거니"처럼 검토를 부탁하거나, 채용공고를 던져주며 맞춰달라고 하거나, 경력기술서·자기소개서·희망연봉을 손볼 때 사용. 워드/Pages 지원서 파일이 등장하면 형식만 바꾸는 요청이라도 일단 이 스킬을 확인할 것.
 ---
 
 # 이력서 작성
 
-사용자(소순원)의 경력 사실은 `~/code/doubles2/private/resume-data/profile.md`에 있다. **거기 없는 사실은 지어내지 않는다.**
+사용자의 경력 사실은 **자료 폴더**의 `profile.md`에 있다. **거기 없는 사실은 지어내지 않는다.**
 없는 값이 필요하면 물어보고, 새로 받은 값은 profile.md에 반영한다.
 
-이 폴더(`private/`)는 개인 자료라 GitHub에 올리지 않고 사용자의 Mac에만 있다.
-폴더가 없으면 지어내지 말고 멈춘 뒤, 개인 자료가 없는 컴퓨터라고 알린다.
+자료 폴더는 이 순서로 찾는다: 환경변수 `RESUME_DATA` → `~/code/doubles2/private/resume-data/` → 둘 다 없으면 사용자에게 폴더를 묻는다.
+처음 쓰는 사용자라 폴더가 없으면, 사용자가 정한 곳에 `profile.md`(첫 줄 `이름: <이름>`)·`style.md`·`salary.md` 빈 틀을 만들고, 경력은 물어서 채운다.
+자료 폴더는 개인 자료라 공개 저장소에 올리지 않는다.
 
-작성 스타일은 `~/code/doubles2/private/resume-data/style.md`, 연봉 기재는 `~/code/doubles2/private/resume-data/salary.md`를 읽는다.
+**이름**은 `profile.md` 첫 줄의 `이름:`에서 읽는다. 없으면 물어서 그 줄에 적는다. 이 스킬 파일에는 특정 사람의 이름을 적지 않는다.
+
+작성 스타일은 자료 폴더의 `style.md`, 연봉 기재는 `salary.md`를 읽는다.
 이 두 파일은 이력서 문장을 쓰기 전에 읽어야 한다. 나중에 고치면 전체를 다시 손봐야 한다.
 
 ## 도구
 
-`~/code/doubles2-skills/skills/resume/scripts/docxkit.py` 가 워드 편집을 담당한다. 매번 zipfile/ElementTree 보일러플레이트를
+`<스킬 폴더>/scripts/docxkit.py`(스킬을 불러올 때 주어지는 Base directory 기준)가 워드 편집을 담당한다. 매번 zipfile/ElementTree 보일러플레이트를
 다시 쓰지 말 것. 한글 워드는 한 문장이 여러 run으로 쪼개져 있어서 단순 문자열 치환이
 실패하는데, 이 스크립트는 단락 단위로 처리해 서식을 보존한다.
 
 ```bash
-python3 ~/code/doubles2-skills/skills/resume/scripts/docxkit.py dump    지원서.docx              # 표 좌표까지 구조 출력
-python3 ~/code/doubles2-skills/skills/resume/scripts/docxkit.py cell    지원서.docx 0 3 3 "줄1" "줄2"
-python3 ~/code/doubles2-skills/skills/resume/scripts/docxkit.py replace 지원서.docx "옛 문구" "새 문구"
-python3 ~/code/doubles2-skills/skills/resume/scripts/docxkit.py check   지원서.docx              # 제출 전 자동 점검
-python3 ~/code/doubles2-skills/skills/resume/scripts/docxkit.py pages   지원서.docx 지원서.pages  # Pages 변환
+python3 <스킬 폴더>/scripts/docxkit.py dump    지원서.docx              # 표 좌표까지 구조 출력
+python3 <스킬 폴더>/scripts/docxkit.py cell    지원서.docx 0 3 3 "줄1" "줄2"
+python3 <스킬 폴더>/scripts/docxkit.py replace 지원서.docx "옛 문구" "새 문구"
+python3 <스킬 폴더>/scripts/docxkit.py check   지원서.docx              # 제출 전 자동 점검
+python3 <스킬 폴더>/scripts/docxkit.py pages   지원서.docx 지원서.pages  # Pages 변환
 ```
 
 편집할 때마다 `.prev` 스냅샷이 자동으로 남는다. 여러 차례 고칠 것이므로 이게 있어야

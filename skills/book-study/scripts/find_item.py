@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """책 공부 항목 폴더를 찾는다.
 
-사용: find_item.py <책 이름 일부> <번호 또는 폴더 앞부분>
+사용: find_item.py <책 이름 일부> <번호 또는 폴더 앞부분> [--root <책 폴더>]
   find_item.py 실용 7          → …/내용/1장 실용주의 철학_Topic07_소통하라!
   find_item.py 파이썬 21       → …/내용/3장_함수_BetterWay21_…
   find_item.py 머니 2          → …/내용/2장_한국 증시의 기회와 도전
@@ -20,15 +20,26 @@ import sys
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(os.environ.get("BOOK_ROOT", "/Users/soonwon/study/책"))
+def book_root(argv: list[str]) -> Path:
+    """--root <폴더> → 환경변수 BOOK_ROOT → ~/study/책 순서. 없으면 멈추고 물어보라고 알린다."""
+    if "--root" in argv:
+        i = argv.index("--root")
+        root = Path(argv[i + 1]).expanduser()
+        del argv[i:i + 2]
+    else:
+        root = Path(os.environ.get("BOOK_ROOT") or Path.home() / "study" / "책")
+    if not root.is_dir():
+        raise SystemExit(f"책 폴더가 없음: {root}\n"
+                         "사용자에게 책 폴더('공부_<책>' 폴더들이 있는 곳)를 묻고 --root <폴더>로 다시 실행한다.")
+    return root
 
 
 def nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
 
-def find_book(part: str) -> Path:
-    books = [p for p in ROOT.iterdir() if p.is_dir() and nfc(p.name).startswith("공부_") and nfc(part) in nfc(p.name)]
+def find_book(root: Path, part: str) -> Path:
+    books = [p for p in root.iterdir() if p.is_dir() and nfc(p.name).startswith("공부_") and nfc(part) in nfc(p.name)]
     if len(books) != 1:
         names = "\n  ".join(nfc(p.name) for p in books) or "(없음)"
         raise SystemExit(f"책 폴더가 {len(books)}개 맞음: {part}\n  {names}")
@@ -47,9 +58,10 @@ def item_patterns(key: str) -> list[re.Pattern]:
 
 
 def main() -> None:
+    root = book_root(sys.argv)
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    content = find_book(sys.argv[1])
+    content = find_book(root, sys.argv[1])
     dirs = [p for p in content.iterdir() if p.is_dir()]
     matches = []
     for pattern in item_patterns(sys.argv[2]):

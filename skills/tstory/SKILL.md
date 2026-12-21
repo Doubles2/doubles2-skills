@@ -243,7 +243,7 @@ bash output/<슬러그>/build.sh   # 한 번 돌려서 재현되는지 확인
 - GitHub README의 "최근 블로그 글"은 따로 할 일이 없습니다. GitHub Actions가 매일 RSS를 읽어 갱신합니다
   (바로 반영하려면 홈 레포에서 `python3 -I scripts/update_blog_index.py`).
 - **프로젝트 회고 글**이면 발행 URL을 retro 스킬에 넘깁니다. README 프로젝트 표·`projects/` 카드·Notion 카드의 링크 자리를 채웁니다.
-- 글을 쓰며 해결한 문제가 있으면 스킬 저장소(`~/code/doubles2-skills`) `wiki/`에 한 페이지로 남깁니다(`wiki/CLAUDE.md` 형식).
+- 글을 쓰며 해결한 문제가 있으면 비공개 wiki(`~/code/doubles2/private/wiki/`)에 한 페이지로 남깁니다(그 폴더의 `CLAUDE.md` 형식).
 
 ## 파일 안내
 

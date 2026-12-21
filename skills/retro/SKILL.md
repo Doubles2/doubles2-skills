@@ -1,7 +1,7 @@
 ---
 name: retro
 description: >-
-  프로젝트나 큰 작업을 끝낸 뒤 그 결과를 채널마다 정해진 순서로 남긴다. GitHub(projects/ 카드·루트 README 표·wiki) →
+  프로젝트나 큰 작업을 끝낸 뒤 그 결과를 채널마다 정해진 순서로 남긴다. GitHub(projects/ 카드·루트 README 표)·비공개 wiki →
   Tistory 회고 원고(tstory로 넘김) → LinkedIn 게시글 초안 순서이고, 대표 프로젝트가 바뀌면 brand.md와 Notion 카드 갱신안도 낸다.
   모든 공개 산출물은 brand.md의 공개 기준(회사명·시스템명·절대 수치 제외, 현 회사는 수치 없이)을 지킨다.
   Use when 프로젝트·PoC·개인 작업을 마쳤을 때, 오래 걸린 문제를 해결해서 남길 때, 포트폴리오나 README 프로젝트 표를 갱신할 때.
@@ -12,9 +12,9 @@ description: >-
 
 # 끝낸 일을 채널 순서대로 남기기
 
-**산출물: 갱신된 GitHub 파일(카드·README 표·wiki)과 Tistory 회고 원고·LinkedIn 초안, 그리고 끝맺음 보고. Do NOT Tistory·LinkedIn에 직접 발행하거나, 공개 산출물에 회사명·시스템명·절대 수치를 넣거나, 확인 없이 Notion 공개 페이지를 고치지 않는다.**
+**산출물: 갱신된 GitHub 파일(카드·README 표)과 비공개 wiki 페이지, Tistory 회고 원고·LinkedIn 초안, 그리고 끝맺음 보고. Do NOT Tistory·LinkedIn에 직접 발행하거나, 공개 산출물에 회사명·시스템명·절대 수치를 넣거나, 확인 없이 Notion 공개 페이지를 고치지 않는다.**
 
-작업 대상은 두 clone이다. 홈 레포(`~/code/doubles2`, 프로필): `brand.md`·README·`projects/`·`private/`. 스킬 저장소(`~/code/doubles2-skills`): `wiki/`.
+작업 대상은 두 clone이다. 홈 레포(`~/code/doubles2`, 프로필): `brand.md`·README·`projects/`·`private/`. wiki는 홈 레포의 비공개 폴더 `private/wiki/`다(GitHub에 없음).
 채널마다 같은 일을 다른 초점으로 쓴다. GitHub는 구현(What & How to run), Tistory는 의사결정(Why & How), LinkedIn은 핵심 한 가지와 링크다.
 
 ## Step 0 — 규모 판정
@@ -34,7 +34,7 @@ description: >-
 ## Step 3 — GitHub
 1. **카드**: 개인 프로젝트(코드 공개)는 홈 레포 `projects/<YYYY-MM>-<이름>/README.md`를 `projects/README.md`의 카드 형식으로 쓴다. 회사 프로젝트는 폴더를 만들지 않고 루트 README 표의 행으로만 둔다.
 2. **루트 README 표**: 홈 레포 `README.md`와 `README.en.md`의 「대표 프로젝트」 표(프로젝트 | 기간 | 개요)에 같은 행을 넣는다(한글·영어 둘 다). 개요는 「무엇이 문제였나 → 한 일 → 어떻게 됐나」 한 줄이고, 절을 잇는 쉼표 없이, 나열은 쉼표로, 기법 괄호 없이 쓴다. 자세한 과정은 표 위 안내 문장의 Notion 포트폴리오 링크가 맡는다.
-3. **wiki**: 해결한 문제·배운 것을 스킬 저장소 `wiki/CLAUDE.md` 규칙대로 남긴다(비슷한 페이지가 있으면 그걸 고친다). `wiki/index.md` 갱신, `wiki/log.md`에 한 줄.
+3. **wiki(비공개)**: 해결한 문제·배운 것을 홈 레포 `private/wiki/CLAUDE.md` 규칙대로 남긴다(비슷한 페이지가 있으면 그걸 고친다). `index.md` 갱신, `log.md`에 한 줄. 회사 업무 사례도 여기에만 쓴다.
 
 ## Step 4 — Tistory 회고 원고
 tstory 스킬로 넘긴다. 출처 유형은 **프로젝트 회고**(`skills/tstory/references/attribution.md` 유형 E), 구성은 `skills/tstory/references/structure.md`의 '프로젝트 회고 글'.
@@ -45,7 +45,7 @@ tstory 스킬로 넘긴다. 출처 유형은 **프로젝트 회고**(`skills/tst
 게시는 사용자가 한다(Claude in Chrome으로 대신 붙여 넣을 때도 게시 버튼 직전에 확인받는다).
 
 ## Step 6 — 점검
-1. **공개 점검**: 이번에 만든 공개 파일(카드·README·wiki·post.md·linkedin.md)에 `private/brand-metrics.md` '원래 이름' 열의 회사·브랜드·시스템 이름이 없는지 grep한다. 현 회사 프로젝트면 %·금액·개수 숫자도 없는지 본다.
+1. **공개 점검**: 이번에 만든 공개 파일(카드·README·post.md·linkedin.md)에 `private/brand-metrics.md` '원래 이름' 열의 회사·브랜드·시스템 이름이 없는지 grep한다. 현 회사 프로젝트면 %·금액·개수 숫자도 없는지 본다.
 2. `skills/tstory/scripts/check_md.py`로 원고를 검사한다(🔗 브릿지 포함).
 3. 홈 레포 루트에서 `python3 -I scripts/check_brand.py`를 돌려 채널 간 어긋남을 본다.
 4. 커밋이 필요하면 git-confirm으로 넘긴다.
@@ -70,7 +70,8 @@ tstory 스킬로 넘긴다. 출처 유형은 **프로젝트 회고**(`skills/tst
 ## 끝맺음 템플릿
 ```
 retro: <프로젝트> (<규모>, 공개 등급: 개인/이전 회사/현 회사)
-- GitHub: <카드 경로> · README 표 KO/EN · wiki <페이지>
+- GitHub: <카드 경로> · README 표 KO/EN
+- 비공개 wiki: <페이지>
 - Tistory: <post.md 경로> (check_md OK/ERROR) · 발행 대기
 - LinkedIn: <linkedin.md 경로> · 게시 대기
 - 공개 점검: 원래 이름 0건 / <발견한 것>

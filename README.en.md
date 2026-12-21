@@ -40,10 +40,6 @@ Clone the repository only on machines where you edit the skills. `tstory` and `r
 git clone https://github.com/Doubles2/doubles2-skills.git ~/code/doubles2-skills
 ```
 
-## 📚 Wiki
-
-Problems I've solved and things I've learned are collected in [`wiki/`](./wiki/index.md) (in Korean).
-
 ## 📁 Structure
 
 ```
@@ -51,7 +47,6 @@ skills/       skills (one per folder)
 principles/   shared principles the skills follow
 hooks/        principles injection at session start, format check after edits
 scripts/      lint_skills.py (format check), audit.py (pruning candidates)
-wiki/         solved problems, concepts, tool notes
 ```
 
 [MIT](./LICENSE)

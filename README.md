@@ -40,10 +40,6 @@ Claude Code에서:
 git clone https://github.com/Doubles2/doubles2-skills.git ~/code/doubles2-skills
 ```
 
-## 📚 위키
-
-작업하며 해결한 문제와 배운 것을 [`wiki/`](./wiki/index.md)에 쌓습니다.
-
 ## 📁 구조
 
 ```
@@ -51,7 +47,6 @@ skills/       스킬 (한 폴더에 하나)
 principles/   스킬이 공통으로 따르는 원칙
 hooks/        세션 시작 원칙 주입, 파일 수정 뒤 틀 검사
 scripts/      lint_skills.py(틀 검사), audit.py(가지치기 후보)
-wiki/         해결 기록·개념·도구 노하우
 ```
 
 [MIT](./LICENSE)
